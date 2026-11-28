@@ -1,29 +1,18 @@
 # Project Technical Instructions
 
-## Applications
+This repository is a standalone React Router application. Run commands from the repository root.
 
-Before changing an application, read its instructions:
+## QA & Runtime
 
-| Application  | Instructions                      |
-| ------------ | --------------------------------- |
-| React        | [AGENTS.md](apps/react/AGENTS.md) |
-| React Native | [AGENTS.md](apps/rn/AGENTS.md)    |
+### Dev Server
 
-App-specific commands run from the corresponding app directory, except dependency installation always runs from the repository root.
-
-## Informational
-
-### Post Clone
-
-Repository root:
+If needed:
 
 ```bash
 bun install --frozen-lockfile
 ```
 
-### Dev Server
-
-React and Expo Web; repository root:
+Then:
 
 ```bash
 bun run dev
@@ -35,8 +24,43 @@ Task-owned development servers only; shared instances remain untouched.
 
 ### Quality Checks
 
-Repository root:
-
 ```bash
 bun run staticchecks
+```
+
+## Architecture
+
+Use a simple, feature-oriented architecture centered around Orval generations.
+Do not use wrappers and abstractions around Orval generations.
+This layout describes responsibilities, not a file inventory.
+Add feature-style folders at the shared level only when genuinely needed across features.
+
+```text
+app/
+├── api/
+│   ├── generated/                    # Orval clients, hooks, types and schemas; reuse directly
+│   └── http.ts                       # Optional shared transport beyond generated behavior
+├── assets/                           # Shared imported assets
+├── contexts/                         # Shared contexts/providers across features
+├── hooks/                            # Shared non-API state and behavior across features
+├── lib/                              # Cross-feature utilities; no more specific owner
+├── ui/                               # Shared presentational UI; colocated props/types, no types/
+├── routes/                           # Pages composing features/APIs; no feature pages/
+└── features/
+    └── <feature>/
+        ├── components/               # Feature UI; colocated props/types, no types/
+        ├── contexts/                 # Feature contexts/providers
+        ├── hooks/                    # Non-API feature state and behavior
+        ├── schemas/                  # UI/form validation and inferred types; not API contracts
+        ├── utils/                    # Pure feature calculations/transforms
+        └── constants/                # Feature constants
+public/                               # Static assets
+```
+
+## Orval API Sync
+
+Pass an OpenAPI URL or local file path to regenerate the API clients, hooks, types, and schemas:
+
+```bash
+OPENAPI_URL='<url-or-path>' bun run api:sync
 ```
