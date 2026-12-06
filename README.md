@@ -14,7 +14,7 @@ Standalone React Router application using Vite, Tailwind CSS, and TanStack Query
 | `bun install --frozen-lockfile`                | Install dependencies from the lockfile           |
 | `OPENAPI_URL='<url-or-path>' bun run api:sync` | Regenerate API clients, hooks, types and schemas |
 | `bun run dev`                                  | Start the React development server               |
-| `bun run staticchecks <test-path-or-pattern>`  | Run lint, TypeScript and Knip checks             |
+| `bun run staticchecks`                         | Run lint, TypeScript and Knip checks             |
 | `bun run lint:fix`                             | Apply automatic lint fixes                       |
 | `bun run build`                                | Build the React web app for production           |
 | `bun run start`                                | Serve the production build                       |

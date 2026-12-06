@@ -16,8 +16,8 @@ bun run dev                     # then accessible at `http://localhost:5173/`
 ### How to Run Quality Checks
 
 ```bash
-bun run staticchecks    # or bun run staticchecks <test-path-or-pattern>
-bun run build           # once upon a time
+bun run staticchecks
+bun run build # once upon a time
 ```
 
 ## Architecture
