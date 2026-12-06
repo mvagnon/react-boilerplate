@@ -1,39 +1,26 @@
 # Project Technical Instructions
 
+## Introduction
+
 This repository is a standalone React Router application. Run commands from the repository root.
 
-## QA & Runtime
+## Runtime & QA
 
-### Dev Server
-
-If needed:
+### How to Run Locally
 
 ```bash
-bun install --frozen-lockfile
+bun install --frozen-lockfile   # if needed
+bun run dev                     # then accessible at `http://localhost:5173/`
 ```
 
-Then:
+### How to Run Quality Checks
 
 ```bash
-bun run dev
-```
-
-### Cleanup
-
-Task-owned development servers only; shared instances remain untouched.
-
-### Quality Checks
-
-```bash
-bun run staticchecks
+bun run staticchecks    # or bun run staticchecks <test-path-or-pattern>
+bun run build           # once upon a time
 ```
 
 ## Architecture
-
-Use a simple, feature-oriented architecture centered around Orval generations.
-Do not use wrappers and abstractions around Orval generations.
-This layout describes responsibilities, not a file inventory.
-Add feature-style folders at the shared level only when genuinely needed across features.
 
 ```text
 app/
@@ -64,3 +51,5 @@ Pass an OpenAPI URL or local file path to regenerate the API clients, hooks, typ
 ```bash
 OPENAPI_URL='<url-or-path>' bun run api:sync
 ```
+
+Do not edit generated files.
