@@ -8,10 +8,16 @@ This repository is a standalone React Router application. Run commands from the 
 
 ### How to Run Locally
 
+Associated services:
+
+- `<backend-service>`
+
 ```bash
-bun install --frozen-lockfile   # If needed.
-bun run dev                     # Accessible at `http://localhost:5173/`.
+bun install --frozen-lockfile # If needed
+bun run dev
 ```
+
+Then, access `http://localhost:5173/` using configured browser.
 
 ### How to Run Quality Checks
 
