@@ -4,27 +4,10 @@
 
 This repository is a standalone React Router application. Run commands from the repository root.
 
-## Runtime & QA
-
-### How to Run Locally
-
 Associated services:
 
-- `<backend-service>`
-
-```bash
-bun install --frozen-lockfile # If needed
-bun run dev
-```
-
-Then, access `http://localhost:5173/` using configured browser.
-
-### How to Run Quality Checks
-
-```bash
-bun run staticchecks
-bun run build # Once upon a time
-```
+- `<backend-service>`: <role>
+- `<other-service>`: <role>
 
 ## Architecture
 
@@ -50,12 +33,26 @@ app/
 public/                               # Static assets
 ```
 
-## Orval API Sync
+## Commands
 
-Pass an OpenAPI URL or local file path to regenerate the API clients, hooks, types, and schemas:
+### Run Locally
+
+```bash
+bun install --frozen-lockfile   # If needed
+bun run dev                     # Web server at `http://localhost:5173/`
+```
+
+### Quality Checks
+
+```bash
+bun run staticchecks
+bun run build # Once upon a time
+```
+
+### Orval API Sync
 
 ```bash
 OPENAPI_URL='<url-or-path>' bun run api:sync
 ```
 
-Do not edit generated files.
+Note: do not edit generated files.
