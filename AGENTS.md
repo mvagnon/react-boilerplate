@@ -46,7 +46,7 @@ bun run dev                     # Web server at `http://localhost:5173/`
 
 ```bash
 bun run staticchecks
-bun run build # Once upon a time
+bun run build # Mandatory before opening a PR
 ```
 
 ### Orval API Sync
